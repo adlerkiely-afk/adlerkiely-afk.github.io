@@ -22,7 +22,7 @@
   html{color-scheme:dark;-webkit-text-size-adjust:100%;scroll-padding-top:88px}
   :root[data-theme="light"]{color-scheme:light}
   body{margin:0;background:var(--bg);color:var(--text);font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
-  h1,h2,h3,h4,p,dl,dd,ul,figure{margin:0}
+  h1,h2,h3,h4,h5,p,dl,dd,ul,ol,figure{margin:0}
   ul{padding:0;list-style:none}
   img{display:block;max-width:100%;height:auto}
   a{color:inherit}
@@ -70,6 +70,11 @@
   :root[data-theme="light"] .wire{filter:contrast(1.4)}
   .hero-fig img{width:min(100%,max(320px,calc((100svh - 204px)*10/9)));margin:0 auto;aspect-ratio:10/9;object-fit:cover;pointer-events:none}
   .hero-fig figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .jump{margin-top:32px;max-width:36rem;border-bottom:1px solid var(--line)}
+  .jump a{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line);font:500 16px/24px var(--sans);text-decoration:none;transition:color var(--fast) var(--ease)}
+  .jump a>:first-child{margin-right:auto}
+  .jump .ic{color:var(--text-3);transition:color var(--fast) var(--ease),transform var(--fast) var(--ease)}
+  .jump a:hover .ic{color:var(--text);transform:translateY(2px)}
 
   /* sections */
   section{margin-top:96px}
@@ -118,6 +123,59 @@
   .proj-foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
   .notes+.proj-foot{margin-top:0}
 
+  /* full project, expanded in place (same parts as the project pages) */
+  .full{margin-top:40px}
+  .notes+.full{margin-top:20px}
+  .full+.proj-foot,.notes+.full+.proj-foot{margin-top:24px}
+  .full summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:0 20px;border:1px solid var(--line-2);border-radius:var(--r-ctl);background:var(--raised);font:500 16px/24px var(--sans);cursor:pointer;list-style:none;user-select:none;transition:background-color var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+  .full summary::-webkit-details-marker{display:none}
+  .full summary:hover{background:color-mix(in srgb,var(--raised) 92%,var(--text));border-color:var(--text-3)}
+  .full .chev,.flip{transition:transform var(--fast) var(--ease)}
+  .full[open] .chev,.flip{transform:rotate(180deg)}
+  .full .when-open,.full[open] .when-closed{display:none}
+  .full[open] .when-open{display:inline}
+  html:not(.js) [data-collapse]{display:none}
+  .full-body{padding-top:8px}
+  .sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px 40px;padding:32px 0 48px;border-top:1px solid var(--line)}
+  .sec:first-child{border-top:0}
+  .sec h4{position:sticky;top:88px;align-self:start;font:600 20px/28px var(--display);letter-spacing:-0.02em}
+  .body p{margin-bottom:16px;max-width:640px;color:var(--text-2)}
+  .body>:last-child,.step p:last-child{margin-bottom:0}
+  .body p strong{font-weight:500;color:var(--text)}
+  .body .note{font-size:14px;line-height:22px}
+  .body .pts{max-width:640px}
+  .body p+.pts{margin-bottom:16px}
+  .pfigs{display:flex;gap:32px 48px;margin-bottom:32px}
+  .fig{flex:1 1 0;min-width:min-content}
+  .body .fig p{margin:12px 0 0;max-width:32ch;font-size:14px;line-height:22px}
+  .prows{margin-bottom:16px;max-width:640px;border-top:1px solid var(--line)}
+  .prows>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+  .prows dt{font-size:15px;line-height:24px;color:var(--text-2)}
+  .prows dd{text-align:right;white-space:nowrap;font:500 14px/24px var(--mono);font-variant-numeric:tabular-nums}
+  .prows dd small{display:block;font:400 12px/16px var(--mono);color:var(--text-3)}
+  .body h5{margin:32px 0 12px;font:600 18px/24px var(--display);letter-spacing:-0.02em}
+  .tl{padding-left:24px;max-width:664px;list-style:none;border-left:1px solid var(--line-2)}
+  .step{position:relative}
+  .step+.step{margin-top:40px}
+  .step::before{content:"";position:absolute;left:-24px;top:8px;width:12px;height:1px;background:var(--text-3)}
+  .body .step .label{margin-bottom:8px;font:400 12px/16px var(--mono);color:var(--text-3)}
+  .step.now::before{background:var(--text)}
+  .body .step.now .label{color:var(--text)}
+  .body .step h5{margin:0 0 8px}
+  .step .plate{margin:16px 0}
+  .pview{overflow:hidden;isolation:isolate;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card)}
+  .pview img{width:100%}
+  .pview.cad{background:#323132}
+  .pview.cad.light{background:#fefefe}
+  :root:not([data-theme="light"]) .pview.cad.light{filter:brightness(.9)}
+  .plate figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:12px;font:400 12px/16px var(--mono);color:var(--text-3)}
+  .status{width:100%;max-width:640px;border-collapse:collapse;border-top:1px solid var(--line);font-size:15px;line-height:24px}
+  .status th,.status td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:baseline;font-weight:400}
+  .status th{padding-right:24px;text-align:left;color:var(--text-2)}
+  .status td{text-align:right}
+  .body .state{margin:24px 0 0;color:var(--text)}
+  .full-end{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+
   /* experience and education */
   .entry{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 48px;padding:32px 0;border-top:1px solid var(--line)}
   .shead+.entry{padding-top:0;border-top:0}
@@ -163,6 +221,7 @@
     .enter>:nth-child(2){animation-delay:50ms}
     .enter>:nth-child(3){animation-delay:100ms}
     .enter>:nth-child(4){animation-delay:150ms}
+    .enter>:nth-child(5){animation-delay:200ms}
     .hero-fig img{animation-delay:200ms}
     .hero-fig figcaption{animation-delay:250ms}
   }
@@ -191,6 +250,15 @@
     .spec{columns:1;margin-top:32px}
     .notes{margin-top:32px}
     .proj-foot{margin-top:32px}
+    .full{margin-top:32px}
+    .full summary{padding:0 16px}
+    .sec{grid-template-columns:minmax(0,1fr);padding:24px 0 32px}
+    .sec h4{position:static}
+    .pfigs{flex-direction:column}
+    .prows>div{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+    .prows dd{white-space:normal}
+    .tl{padding-left:20px}
+    .step::before{left:-20px;width:8px}
     .entry{padding:24px 0}
     .contact{row-gap:32px}
     .cform{margin-top:32px;padding:20px}
@@ -217,7 +285,12 @@
     :root,:root[data-theme="light"]{--bg:#ffffff;--card:#ffffff;--raised:#eceff4;--text:#111827;--text-2:#4b5565;--text-3:#6b7487;--line:rgba(17,24,39,.14);--line-2:rgba(17,24,39,.14);--accent:#2552c4;--blend:multiply;color-scheme:light}
     *,*::before,*::after{animation:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     body{font-size:11px;line-height:16px}
-    .top,.skip,.actions,.cform{display:none!important}
+    .top,.skip,.actions,.cform,.jump,.full summary{display:none!important}
+    .full{margin-top:12px}
+    .sec{grid-template-columns:120px minmax(0,1fr);gap:8px 24px;padding:8px 0 12px}
+    .sec h4{position:static;font-size:12px;line-height:16px}
+    .step,.plate,.fig,.prows>div,.status tr{break-inside:avoid}
+    .plate{max-width:220px}
     .wrap{max-width:none;padding:0}
     .wire{filter:contrast(1.4)!important;mix-blend-mode:normal!important}
     .hero{display:block;min-height:0;padding:0}
@@ -286,6 +359,8 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
   <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </defs></svg>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -305,6 +380,10 @@
     <h1>I design a rocket payload mechanism and a <span class="nb">high-speed</span> quadcopter</h1>
     <p class="sub">I'm a sophomore in aerospace engineering. I lead the payload subsection on the Kent State Rocket Team, and I'm designing a high-speed quadcopter on my own. I'm looking for a summer 2027 internship.</p>
     <div class="actions"><a class="btn" href="resume/">View resume</a><a class="btn alt" href="#projects">Projects</a></div>
+    <ul class="jump">
+      <li><a href="#payload"><span>Pitot deployment mechanism</span><span class="meta">In design</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></a></li>
+      <li><a href="#speeduas"><span>SpeedUAS quadcopter</span><span class="meta">CFD meshing, not flown</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></a></li>
+    </ul>
   </div>
   <figure class="hero-fig">
     <img class="wire" src="images/wiref.png" width="1385" height="865" alt="Wireframe CAD view of a quadcopter with a streamlined rocket-shaped fuselage and four motor nacelles on airfoil arms">
@@ -365,7 +444,7 @@
             <p>My first mechanism pushed four probes out of the side walls, and each tube had to be bent to face down. The current revision points straight probes down, so there is no bend. Its CAD has three probes and the count is still open. I printed both designs in PLA+ and ran them on the servo. The servo mount isn't designed yet, and the revision hasn't been through team review. The project page shows both designs.</p>
             <p>I'm using FEA to choose a material for the linkage. I'm checking it against hand calculations of the servo stall loads, starting with the link. No material is chosen yet.</p>
           </div>
-          <div class="actions"><a class="btn sm" href="payload/">Full project page<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="btn alt sm" href="https://github.com/adlerkiely-afk/PayloadProject">Repository<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+          <div class="actions"><a class="btn sm" href="#payload-full">See the full project<svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></a><a class="btn alt sm" href="payload/">Full project page<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="btn alt sm" href="https://github.com/adlerkiely-afk/PayloadProject">Repository<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
         </div>
       </div>
       <dl class="kv spec">
@@ -378,6 +457,147 @@
           <div><dt>Flies</dt><dd>IREC, summer 2027</dd></div>
           <div><dt>Status</dt><dd>PLA+ prototype printed · no flight data</dd></div>
       </dl>
+      <details class="full" id="payload-full">
+        <summary><span class="when-closed">See the full project</span><span class="when-open">Collapse</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+        <div class="full-body">
+        <div class="sec">
+          <h4>Specs</h4>
+          <div class="body">
+            <div class="pfigs">
+              <div class="fig">
+                <span class="dim"><b>1 servo</b><i>design</i></span>
+                <p>Drives every probe through a crank, a link and a carriage on two guide rods</p>
+              </div>
+              <div class="fig">
+                <span class="dim"><b>3 probes</b><i>current CAD</i></span>
+                <p>Straight stainless pitot probes; the final count is still open</p>
+              </div>
+              <div class="fig">
+                <span class="dim"><b>4U</b><i>form factor</i></span>
+                <p>CubeSat-format weather station payload</p>
+              </div>
+            </div>
+            <dl class="prows">
+              <div><dt>Spaceport America Cup, summer 2027. The flight payload has not been built or flown.</dt><dd>IREC 2027<small>target</small></dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="sec">
+          <h4>Context</h4>
+          <div class="body">
+            <p>The team's 2027 payload is a weather station in a 4U CubeSat form factor. It is released at 1,000 ft above ground and hangs below its tether during descent. My subsection is responsible for the mechanism that pushes the pitot probes out into the airflow after release and pulls them back in before landing.</p>
+            <p>The probes measure descent speed. The original goal was wind speed from each side. After a review with a Kent State faculty member, the team concluded that reading wouldn't be accurate enough, so the probes now face down into the airflow as the payload descends. Combined with pressure altitude, that gives the weather station data on an altitude basis.</p>
+          </div>
+        </div>
+        <div class="sec">
+          <h4>Requirements</h4>
+          <div class="body">
+            <p>The atmospheric payload's requirements are section 2.4.2.6 of the team's 2026–27 requirements document, written by the senior design team. I worked with the senior payload lead on the functional decisions behind them. They were written when the pitot probes were meant to read wind.</p>
+            <p class="note">* = working requirement. This is the wording the payload team is designing to now. It is not in the official requirements document yet; the official wording is shown underneath.</p>
+            <dl class="prows">
+              <div><dt>2.4.2.6.1* · The payload shall extend pitot probes below its base into the airflow to measure its descent rate.<small style="display:block;margin-top:3px;opacity:.75">Official: extendable pitot tube for accurate data measurements</small></dt><dd>Changed*<small>probes measure descent rate</small></dd></div>
+              <div><dt>2.4.2.6.7* · The payload shall estimate wind speed during descent from its GPS track.<small style="display:block;margin-top:3px;opacity:.75">Official: determine wind speed during descent</small></dt><dd>Changed*<small>estimated from GPS</small></dd></div>
+              <div><dt>2.4.2.6.8* · The payload shall estimate wind direction during descent from its GPS track.<small style="display:block;margin-top:3px;opacity:.75">Official: determine wind direction during descent</small></dt><dd>Changed*<small>estimated from GPS</small></dd></div>
+              <div><dt>2.4.2.6.9 – .10* · Orientation and heading during descent.<small style="display:block;margin-top:3px;opacity:.75">Official: needed to interpret wind measurements</small></dt><dd>To revisit*<small>written for the pitot wind method</small></dd></div>
+            </dl>
+            <p>Still in force for the current design:</p>
+            <ul class="pts">
+              <li>Start collecting data after deployment and keep going until touchdown (2.4.2.6.2 – .3).</li>
+              <li>Measure temperature, humidity and pressure during descent, and determine altitude (2.4.2.6.4 – .6, .11).</li>
+              <li>Timestamp every measurement and store it onboard for retrieval and analysis (2.4.2.6.12 – .14).</li>
+              <li>Switch from stowed to data collection on its own after deployment, with no commands from the ground (2.4.2.6.15 – .16).</li>
+            </ul>
+            <p class="note">None of these are verified yet. The payload hasn't been built or flown.</p>
+          </div>
+        </div>
+        <div class="sec">
+          <h4>What I did</h4>
+          <div class="body">
+            <ul class="pts">
+              <li>I lead the 6-member payload subsection through design, fabrication and integration, working from the senior payload lead's direction.</li>
+              <li>I designed both revisions of the deployment mechanism in Onshape.</li>
+              <li>I worked out the loads by hand: how much force a stalled servo puts into each part at different points in its travel.</li>
+              <li>I set up the linkage FEA in Onshape and compared the first run with those hand calculations.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sec">
+          <h4>Design process</h4>
+          <div class="body">
+            <ol class="tl">
+              <li class="step">
+                <p class="label">01 · Concept</p>
+                <h5>Wind speed from four directions</h5>
+                <p>Four pitot probes pointing out of the four sides of the payload, one per direction. This is the concept the team requirements were written for: 2.4.2.6.7 and 2.4.2.6.8 call for wind speed and wind direction during descent. Those requirements stayed; wind is now roughly estimated from GPS, and the probes moved to descent speed.</p>
+                <p><strong>Why it changed:</strong> the faculty review concluded the wind reading wouldn't be accurate enough. The goal became descent speed, which needs probes pointing down.</p>
+              </li>
+              <li class="step">
+                <p class="label">02 · First mechanism</p>
+                <h5>Four probes out of the sides</h5>
+                <figure class="plate">
+                  <div class="pview cad light"><img src="images/payload.gif" width="800" height="503" loading="lazy" decoding="async" alt="CAD animation of the first design: a servo-driven linkage pushing four pitot probes out of the sides of a CubeSat-format payload frame"></div>
+                  <figcaption><span>First design · Onshape CAD</span></figcaption>
+                </figure>
+                <figure class="plate">
+                  <div class="pview"><img src="images/proto1-side-deploy.gif" width="400" height="392" loading="lazy" decoding="async" alt="Printed PLA+ prototype of the first design: a servo drives the linkage and sleds inside a printed frame"></div>
+                  <figcaption><span>Printed prototype · PLA+ · servo-driven on the bench</span></figcaption>
+                </figure>
+                <p>One servo turns a central hex hub through 90 degrees. The hub drives four arms on two levels; each arm pushes a sled carrying one stainless probe out through the payload wall.</p>
+                <p><strong>Why it changed:</strong> to read descent speed, each probe tip had to be bent 90 degrees to face down. A hand-bend trial kinked the tube, and every bent tip also needed its own pocket in the frame and slot in the metal chassis.</p>
+              </li>
+              <li class="step now">
+                <p class="label">03 · Current revision · Nov 2026</p>
+                <h5>Straight probes out of the bottom</h5>
+                <p>One servo turns a crank. A link drives a carriage down two steel guide rods, and the carriage pushes straight probes through a guide in the base plate, so they come out already pointing into the airflow. A bridge across the top holds the guide rods' free ends.</p>
+                <p>With straight probes there is no tube bend, no wall pockets or chassis slots, and nothing needed to hold each tip's direction. The current model carries three probes, and the count is still open. I printed a PLA+ prototype and ran it on the servo. The servo mount isn't designed yet, so the servo is held by hand in the video. It hasn't been through team review.</p>
+                <figure class="plate">
+                  <div class="pview"><img src="images/proto2-bottom-deploy.gif" width="380" height="540" loading="lazy" decoding="async" alt="Printed PLA+ prototype of the bottom-deploy mechanism: the servo turns the crank and the carriage pushes three probes out through the base"></div>
+                  <figcaption><span>Printed prototype · PLA+ · servo-driven, held by hand (no servo mount yet)</span></figcaption>
+                </figure>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <div class="sec">
+          <h4>Analysis</h4>
+          <div class="body">
+            <p>The largest load the mechanism can put on itself comes from the servo stalling against a jam, such as a stuck probe. I'm working out the force on each part from a moment balance on the crank: the servo torque equals the link force times its lever arm about the servo axis.</p>
+            <p>That lever arm changes with crank angle. Near the stowed end the link points almost through the servo axis, so the force on the link, crank and pins is much higher there than mid-stroke.</p>
+            <p>I'm checking the FEA against hand calculations, starting with the link, before using it to choose materials. The first run points to the pin holes as the weak spot.</p>
+            <p class="note">FEA is in progress. No results are final, no material is chosen, and nothing has been load tested.</p>
+          </div>
+        </div>
+        <div class="sec">
+          <h4>Design notes</h4>
+          <div class="body">
+            <ul class="pts">
+              <li>Once the goal became descent speed, pointing the whole mechanism down removed the tube bend, which was the hardest part of the first design.</li>
+              <li>I compared the first FEA run with a hand calculation somewhere simple (the link body) before reading the stress somewhere complicated (the pin holes).</li>
+              <li>I first took mid-stroke as the worst jam. The geometry near the stowed end multiplies the servo's force about ten times.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sec">
+          <h4>Status</h4>
+          <div class="body">
+            <table class="status">
+              <tr><th scope="row">CAD (Onshape)</th><td>Bottom-deploy revision modeled</td></tr>
+              <tr><th scope="row">Team review</th><td>Not yet</td></tr>
+              <tr><th scope="row">Load hand calculations</th><td>Done for stall jam cases</td></tr>
+              <tr><th scope="row">Linkage FEA</th><td>In progress, first run done</td></tr>
+              <tr><th scope="row">Material choice</th><td>Not decided</td></tr>
+              <tr><th scope="row">Prototypes</th><td>Both designs printed in PLA+, servo-driven on the bench</td></tr>
+              <tr><th scope="row">Servo mount</th><td>Not designed yet</td></tr>
+              <tr><th scope="row">Flight hardware and load testing</th><td>Not started</td></tr>
+              <tr><th scope="row">Launch</th><td>IREC, summer 2027</td></tr>
+              <tr><th scope="row">Flight data</th><td>None, not flown</td></tr>
+            </table>
+            <p class="state">PLA+ prototypes printed and servo-driven on the bench. FEA in progress with no final results. Flies at IREC in summer 2027. No flight data.</p>
+          </div>
+        </div>
+          <div class="actions full-end"><button class="btn sm" type="button" data-collapse>Collapse<svg class="ic flip" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><a class="btn alt sm" href="payload/">Full project page<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="btn alt sm" href="https://github.com/adlerkiely-afk/PayloadProject/blob/main/payload/docs/design-history.md">Design history<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn alt sm" href="https://github.com/adlerkiely-afk/PayloadProject/tree/main/payload/mechanism/cad/bottom-deploy">CAD exports<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+        </div>
+      </details>
       <p class="proj-foot meta">Onshape · Linkage design · Trade study · Servo actuation · 4U CubeSat format</p>
     </article>
 
@@ -405,7 +625,7 @@
             <p>The four arms are NACA 0024 sections with a 38 mm chord, integral with the airframe. Each carries a carbon-fibre spar and internal wire channels. I considered a thinner NACA 0018 and rejected it. It had slightly less drag, but far less bending stiffness and no room for the spar and wiring.</p>
             <p>A thrust-equals-drag model predicts about 240 km/h against a target of 160 to 175 km/h. The model uses datasheet thrust and assumed drag coefficients, so the 240 is an estimate and I have no test data behind it.</p>
           </div>
-          <div class="actions"><a class="btn sm" href="speeduas/">Full project page<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="btn alt sm" href="https://github.com/adlerkiely-afk/SpeedUAS">Repository<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+          <div class="actions"><a class="btn sm" href="#speeduas-full">See the full project<svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></a><a class="btn alt sm" href="speeduas/">Full project page<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="btn alt sm" href="https://github.com/adlerkiely-afk/SpeedUAS">Repository<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
         </div>
       </div>
       <dl class="kv spec">
@@ -427,6 +647,141 @@
         <li><div><span class="meta">Motor mount</span><h4>I misread a datasheet</h4></div><p>I drew the motor bolt pattern as a 16 mm square, but the "16" was the bolt circle. Measuring the motor fixed it and let the nacelles shrink to the motor.</p></li>
         <li><div><span class="meta">Motor plate</span><h4>A bridge that printed badly</h4></div><p>The motor plate had a 29 mm unsupported bridge. I replaced it with a funnel-shaped cavity with screw pockets. Every part now prints without supports.</p></li>
       </ul>
+      <details class="full" id="speeduas-full">
+        <summary><span class="when-closed">See the full project</span><span class="when-open">Collapse</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+        <div class="full-body">
+        <div class="sec">
+          <h4>Numbers</h4>
+          <div class="body">
+            <div class="pfigs">
+              <div class="fig">
+                <span class="dim"><b>160 to 175 km/h</b><i>target</i></span>
+                <p>Top speed for this first airframe</p>
+              </div>
+              <div class="fig">
+                <span class="dim"><b>~240 km/h</b><i>calculated</i></span>
+                <p>From a thrust-equals-drag model using datasheet thrust and assumed drag coefficients</p>
+              </div>
+              <div class="fig">
+                <span class="dim"><b>80.7 mm</b><i>measured</i></span>
+                <p>Battery length. The whole pack is 34.9 × 38.7 × 80.7 mm by caliper, larger than I modeled from the datasheet.</p>
+              </div>
+            </div>
+            <dl class="prows">
+              <div><dt>Fuselage diameter. The fuselage is a Myring body of revolution.</dt><dd>62 mm<small>design</small></dd></div>
+              <div><dt>Chord on the four NACA 0024 arms, which carry a carbon-fibre spar and internal wire channels</dt><dd>38 mm<small>design</small></dd></div>
+            </dl>
+            <p class="note">The 240 km/h figure is an estimate. There is no CFD result, no thrust data and no flight data yet.</p>
+          </div>
+        </div>
+        <div class="sec">
+          <h4>Context</h4>
+          <div class="body">
+            <p>SpeedUAS is a 5-inch, 6S quadcopter built around a streamlined fuselage. The fuselage is a Myring body of revolution, 62 mm in diameter. The battery sits forward and the flight electronics aft, which keeps the frontal area small.</p>
+            <p>Four integral NACA 0024 arms carry the motors, with a carbon-fibre spar and internal wire channels. This first iteration is meant to validate the airframe and set a baseline for a second one.</p>
+          </div>
+        </div>
+        <div class="sec">
+          <h4>What I did</h4>
+          <div class="body">
+            <ul class="pts">
+              <li>I'm designing the airframe in SolidWorks and sizing the electric propulsion package: motor, ESC, propeller and battery.</li>
+              <li>I print fit-check parts and correct the model from caliper measurements, one revision at a time.</li>
+              <li>I'm setting up CFD in Ansys Fluent on the airframe geometry to estimate drag before I commit to a build configuration.</li>
+              <li>I wrote the thrust stand logger (Arduino Nano with an HX711 load cell amplifier), MATLAB scripts to log and analyze runs, and test procedures for load cell calibration and static thrust.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sec">
+          <h4>Design process</h4>
+          <div class="body">
+            <ol class="tl">
+              <li class="step">
+                <p class="label">Arms</p>
+                <h5>NACA 0024 over NACA 0018</h5>
+                <p>I considered a thinner NACA 0018 section for the arms. It has slightly less drag, but far less bending stiffness and no room for the spar and wiring, so I stayed with the 0024 at a 38 mm chord.</p>
+              </li>
+              <li class="step">
+                <p class="label">Fit check · battery</p>
+                <h5>The battery didn't fit</h5>
+                <p>I modeled the pack from its datasheet with about 1 mm of clearance. The real pack measured 34.9 × 38.7 × 80.7 mm.</p>
+                <p><strong>What changed:</strong> the fuselage grew and the battery cage was resized to the measured part.</p>
+              </li>
+              <li class="step">
+                <p class="label">Fit check · motor mount</p>
+                <h5>I misread a datasheet</h5>
+                <p>I drew the motor bolt pattern as a 16 mm square. The "16" on the datasheet was the bolt circle.</p>
+                <p><strong>What changed:</strong> I measured the motor and redrew the pattern, which also let the nacelles shrink to the motor.</p>
+              </li>
+              <li class="step">
+                <p class="label">Fit check · motor plate</p>
+                <h5>A bridge that printed badly</h5>
+                <p>The motor plate had a 29 mm unsupported bridge that printed poorly.</p>
+                <p><strong>What changed:</strong> the bridge became a funnel-shaped cavity with screw pockets. Every part now prints without supports.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <div class="sec">
+          <h4>Analysis</h4>
+          <div class="body">
+            <p>A thrust-equals-drag model predicts a top speed of about 240 km/h against the 160 to 175 km/h target. It uses datasheet thrust and assumed drag coefficients, so I treat it as an estimate until I have my own drag and thrust numbers.</p>
+            <p>The CFD is meant to supply the drag number. The Fluent case is set up and being meshed. Nothing is solved yet.</p>
+            <p>The thrust stand is meant to supply the thrust number. The stand is designed, and the logger, MATLAB scripts and test procedures are written. None of it has been run, so there is no thrust data.</p>
+          </div>
+        </div>
+        <div class="sec">
+          <h4>Requirements</h4>
+          <div class="body">
+            <p>I hold the design to my own requirements document, QUAD-REQ-001 Rev E. Each requirement says how it gets verified. Most of the performance ones can only be closed by flight test, so they're still open.</p>
+            <dl class="prows">
+              <div><dt>PR-01 · Top speed of at least 140 km/h in calm air · flight test</dt><dd>Open<small>not flown</small></dd></div>
+              <div><dt>PR-02 · Target top speed of 160 to 175 km/h in calm air · flight test</dt><dd>~240 km/h<small>predicted</small></dd></div>
+              <div><dt>PR-04 · Thrust-to-weight above 10:1 at full throttle · analysis and thrust stand</dt><dd>Open<small>parts not all weighed</small></dd></div>
+              <div><dt>PR-05 · At least 2 minutes of mixed flight, full-throttle bursts of 30 s or less · flight test</dt><dd>Open<small>rewritten</small></dd></div>
+              <div><dt>PR-08 · Stable hover for at least 3 minutes without pilot correction · flight test</dt><dd>Open<small>not flown</small></dd></div>
+              <div><dt>AF-03 · Less drag than a flat-plate center stack · CFD in Ansys Fluent</dt><dd>Open<small>meshing</small></dd></div>
+              <div><dt>AF-07 · Center of gravity within 5 mm of the geometric center · measurement</dt><dd>Open<small>not built</small></dd></div>
+              <div><dt>AF-08 · Motor mount matches the measured motor · inspection</dt><dd>Met<small>measured</small></dd></div>
+              <div><dt>AF-11 · Battery bay fits the measured pack · fit-check print</dt><dd>Met<small>measured</small></dd></div>
+              <div><dt>AF-12 · Every part prints without supports · inspection</dt><dd>Met</dd></div>
+              <div><dt>DOC-04 · Test procedures written before any test is run · inspection</dt><dd>Met<small>TP-01 to TP-03</small></dd></div>
+            </dl>
+            <p class="note">PR-05 used to ask for 3 minutes at full throttle. At the datasheet current of about 55 A per motor, the 1300 mAh pack lasts roughly 20 seconds at full throttle, so I rewrote it as mixed flight with short full-throttle bursts.</p>
+            <h5>Selected parts</h5>
+            <dl class="prows">
+              <div><dt>Motors (×4)</dt><dd>AOS Supernova 2207 1980KV</dd></div>
+              <div><dt>Flight controller and ESC</dt><dd>T-Motor F7 + F55A Pro II stack</dd></div>
+              <div><dt>Props</dt><dd>HQ 5×4.5×3 V1S</dd></div>
+              <div><dt>Battery</dt><dd>GNB 6S 1300 mAh HV</dd></div>
+              <div><dt>Receiver and transmitter</dt><dd>RadioMaster RP4TD-M · Boxer ELRS</dd></div>
+              <div><dt>FPV camera and VTX</dt><dd>Caddx Ratel 2 · TBS Unify Pro32 Nano<small>VTX planned</small></dd></div>
+              <div><dt>GPS</dt><dd>HGLRC M100 Mini<small>to confirm</small></dd></div>
+              <div><dt>Arm spar</dt><dd>4 mm OD carbon-fibre tube</dd></div>
+              <div><dt>Filament</dt><dd>PAHT-CF flight parts · ASA/ABS nose · PLA fit checks</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="btn alt sm" href="https://github.com/adlerkiely-afk/SpeedUAS/blob/setup/repo-foundations/docs/requirements/QUAD-REQ-001_RevE.md">Full requirements, Rev E<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="sec">
+          <h4>Status</h4>
+          <div class="body">
+            <table class="status">
+              <tr><th scope="row">Airframe CAD</th><td>In development</td></tr>
+              <tr><th scope="row">Fit-check prints</th><td>Done, measured with calipers</td></tr>
+              <tr><th scope="row">CFD</th><td>Set up, meshing, not solved</td></tr>
+              <tr><th scope="row">Thrust stand</th><td>Designed, not run, no data</td></tr>
+              <tr><th scope="row">Thrust stand logger and test procedures</th><td>Written, not run yet</td></tr>
+              <tr><th scope="row">Aircraft</th><td>Not built, not flown</td></tr>
+            </table>
+            <p class="state">In development. Fit-check prints done. CFD is meshing and not yet solved. The aircraft is not assembled or flown.</p>
+          </div>
+        </div>
+          <div class="actions full-end"><button class="btn sm" type="button" data-collapse>Collapse<svg class="ic flip" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><a class="btn alt sm" href="speeduas/">Full project page<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="btn alt sm" href="https://github.com/adlerkiely-afk/SpeedUAS/tree/setup/repo-foundations">Thrust stand code and procedures<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+        </div>
+      </details>
       <p class="proj-foot meta">SolidWorks · Ansys Fluent · 3D printing · NACA 0024 arms · Calipers · Bambu Studio</p>
     </article>
   </section>
@@ -563,6 +918,28 @@
     var name=cform.elements.name.value.trim(),body=cform.elements.body.value.trim();
     if(name)body+='\n\n'+name;
     location.href='mailto:adler.kiely@gmail.com?subject='+encodeURIComponent(cform.elements.subject.value.trim())+'&body='+encodeURIComponent(body);
+  });
+  function fullOf(id){
+    var el=id?document.getElementById(id):null;
+    if(!el)return null;
+    if(el.matches('details.full'))return el;
+    return el.matches('.proj')?el.querySelector('details.full'):null;
+  }
+  function openFromHash(){
+    var d=null;
+    try{d=fullOf(decodeURIComponent(location.hash.slice(1)));}catch(e){}
+    if(d)d.open=true;
+  }
+  openFromHash();
+  addEventListener('hashchange',openFromHash);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'),c=e.target.closest('[data-collapse]'),d;
+    if(a){d=fullOf(a.getAttribute('href').slice(1));if(d)d.open=true;}
+    if(c){
+      d=c.closest('details');d.open=false;
+      var s=d.querySelector('summary');
+      s.scrollIntoView({block:'center'});s.focus({preventScroll:true});
+    }
   });
   if(!('IntersectionObserver' in window))return;
   var links=[].slice.call(nav.querySelectorAll('a[href^="#"]')),current=null;
