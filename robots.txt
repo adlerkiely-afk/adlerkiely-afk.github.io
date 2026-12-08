@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adlerkiely-afk.github.io/sitemap.xml
